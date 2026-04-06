@@ -1,0 +1,21 @@
+# PlatformIO
+esp32_firmware/.pio/
+esp32_firmware/.vscode/
+
+# Python / CustomTkinter PC App
+pc_config_app/venv/
+pc_config_app/env/
+pc_config_app/__pycache__/
+pc_config_app/build/
+pc_config_app/dist/
+pc_config_app/*.spec
+*.pyc
+
+# OS Generated
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
