@@ -1,7 +1,7 @@
 # Van Phu Human Radar (Interactive TD System)
 
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
-![PlatformIO](https://img.shields.io/badge/PlatformIO-ESP32-blue)
+![Arduino CLI](https://img.shields.io/badge/Arduino_CLI-ESP32-blue)
 ![Python](https://img.shields.io/badge/Python-GUI-yellow)
 ![TouchDesigner](https://img.shields.io/badge/TouchDesigner-OSC-gray)
 
@@ -32,13 +32,11 @@ The Python App acts as both a **Configuration GUI** for the radar hardware and a
 
 ```text
 /
-├── /esp32_firmware                 # PlatformIO C++ Firmware targeting ESP32
-│   ├── /src
-│   │   ├── main.cpp                
-│   │   ├── network_w5500.cpp/.h    # Handles 3-step TCP/UDP Handshake & Telemetry
-│   │   ├── sensor_rd03.cpp/.h      # Handles hardware interrupts & Serial AT configs
-│   │   └── led_indicator.cpp/.h    # State-based signaling sequences
-│   └── platformio.ini              
+├── /esp32_firmware                 # Arduino Firmware targeting ESP32
+│   ├── esp32_firmware.ino          # Main Arduino Sketch
+│   ├── network_w5500.cpp/.h        # Handles 3-step TCP/UDP Handshake & Telemetry
+│   ├── sensor_rd03.cpp/.h          # Handles hardware interrupts & Serial AT configs
+│   └── led_indicator.cpp/.h        # State-based signaling sequences
 │
 ├── /pc_config_app                  # Python Desktop Configuration App
 │   ├── /src
@@ -74,9 +72,20 @@ The Python App acts as both a **Configuration GUI** for the radar hardware and a
 ## 🚀 Getting Started
 
 ### 1. Flashing the ESP32
-1. Open the `/esp32_firmware` folder in **VS Code** with the **PlatformIO** extension installed.
-2. The `platformio.ini` automatically grabs the required `<Ethernet.h>` library for the W5500.
-3. Plug in the ESP32. Click **Build** and **Upload**.
+The project uses standard Arduino `.ino` structure, allowing you to use `arduino-cli` directly from the terminal.
+
+1. Install the required Ethernet library if you haven't already:
+   ```bash
+   arduino-cli lib install Ethernet
+   ```
+2. Compile the sketch for ESP32 (assuming `esp32:esp32:esp32` core is installed):
+   ```bash
+   arduino-cli compile --fqbn esp32:esp32:esp32 esp32_firmware
+   ```
+3. Upload to your board (replace `/dev/ttyUSB0` with your port):
+   ```bash
+   arduino-cli upload -p /dev/ttyUSB0 --fqbn esp32:esp32:esp32 esp32_firmware
+   ```
 
 ### 2. Running the PC Dashboard
 You can run this as a native Python script or compile it to a `.exe` for exhibition deployment.

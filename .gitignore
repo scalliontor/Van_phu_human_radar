@@ -1,5 +1,8 @@
-# PlatformIO
-esp32_firmware/.pio/
+# Arduino CLI / IDE
+esp32_firmware/build/
+esp32_firmware/*.hex
+esp32_firmware/*.elf
+esp32_firmware/*.bin
 esp32_firmware/.vscode/
 
 # Python / CustomTkinter PC App
@@ -19,3 +22,5 @@ pc_config_app/*.spec
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+
